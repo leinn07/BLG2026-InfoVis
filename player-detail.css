@@ -1,0 +1,98 @@
+#radar-chart[hidden],#comparison-legend[hidden]{display:none}.all-champions{background:#152028;border:1px solid #51616c;color:#bdcbd3;padding:9px 13px;font-size:12px;margin-bottom:17px}.all-champions[aria-pressed=true]{background:#dceaf1;color:#10171c;border-color:#dceaf1}.rank-columns{display:grid;grid-template-columns:minmax(70px,120px) minmax(40px,1fr) 35px 58px;gap:10px;padding:0 8px 6px;color:#98a8b2;font-size:10px;letter-spacing:.1em}.rank-columns span:nth-child(2){grid-column:3;text-align:right}.rank-columns span:nth-child(3){text-align:right}@media(max-width:500px){.rank-columns{grid-template-columns:minmax(65px,85px) minmax(35px,1fr) 27px 45px;gap:6px;font-size:9px}}
+
+/* Expand animation when switching between the dot plot and the radar chart */
+.is-entering .dot-row{animation:dotRowIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+.is-entering .dot-track{animation:dotTrackIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+.is-entering .plot-dot{animation:dotSlideIn .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms + 120ms)}
+.is-entering .dot-connect{animation:dotConnectIn .75s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms + 120ms)}
+.is-entering .plot-scale span{animation:fadeUp .45s ease both;animation-delay:calc(var(--i,0)*40ms)}
+@keyframes dotRowIn{from{opacity:0;transform:translateY(10px)}}
+@keyframes dotTrackIn{from{background-size:0 1px}}
+@keyframes dotSlideIn{from{left:0;opacity:0}}
+@keyframes dotConnectIn{from{left:0;width:0;opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}}
+#radar-chart .radar-grid,#radar-chart .radar-season,#radar-chart .radar-champion{transform-box:view-box;transform-origin:220px 195px}
+.is-entering .radar-grid{animation:radarGrow .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
+.is-entering .radar-spoke{stroke-dasharray:140;animation:radarSpoke .55s ease-out both;animation-delay:calc(150ms + var(--i,0)*40ms)}
+.is-entering .radar-label,.is-entering .radar-tick{animation:radarFade .45s ease both;animation-delay:calc(300ms + var(--i,0)*40ms)}
+.is-entering .radar-season{animation:radarGrow .8s cubic-bezier(.34,1.3,.64,1) both;animation-delay:.35s}
+.is-entering .radar-champion{animation:radarGrow .8s cubic-bezier(.34,1.3,.64,1) both;animation-delay:.5s}
+@keyframes radarGrow{from{transform:scale(0);opacity:0}}
+@keyframes radarSpoke{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+@keyframes radarFade{from{opacity:0}}
+
+/* ===== Game-client styling for the player page: gold trim, hextech cyan, win blue / loss red ===== */
+.analytics-page{--gold:#c8aa6e;--gold-dim:#785a28;--gold-text:#cdbe91;--cream:#f0e6d2;--hex:#0ac8b9}
+/* Buttons and selects */
+.chart-controls button,.all-champions{background:linear-gradient(180deg,#1e2328,#111518);border:1px solid var(--gold-dim);color:var(--gold-text);letter-spacing:.03em}
+.chart-controls button:hover,.all-champions:hover{border-color:var(--gold);color:var(--cream)}
+.chart-controls button[aria-pressed=true],.all-champions[aria-pressed=true]{background:linear-gradient(180deg,#263741,#121d24);border-color:var(--gold);color:var(--cream);box-shadow:inset 0 0 14px rgba(200,170,110,.22),0 0 12px rgba(200,170,110,.14)}
+.analytics-filters select{border-color:var(--gold-dim)}
+.analytics-filters select:hover,.analytics-filters select:focus{border-color:var(--gold)}
+
+/* Champion results */
+.rank-columns{grid-template-columns:minmax(120px,170px) minmax(40px,1fr) 35px 58px;color:#8f8160}
+.rank-row{grid-template-columns:minmax(120px,170px) minmax(40px,1fr) 35px 58px;padding:8px 10px;border-bottom:1px solid rgba(200,170,110,.08)}
+.rank-row:hover{background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(255,255,255,0) 80%)}
+.rank-row[aria-pressed=true]{background:linear-gradient(90deg,rgba(200,170,110,.22),rgba(200,170,110,0) 75%);box-shadow:inset 3px 0 0 var(--gold)}
+.rank-name{display:flex;align-items:center;gap:10px;min-width:0}
+.rank-name>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank-icon{display:block;flex:none;width:30px;height:30px;object-fit:cover;border:1px solid var(--gold-dim);box-shadow:0 0 0 1px #070b0e}
+.rank-row[aria-pressed=true] .rank-icon{border-color:var(--gold);box-shadow:0 0 0 1px #070b0e,0 0 10px rgba(200,170,110,.5)}
+.rank-track{position:relative;height:14px;background:linear-gradient(180deg,#0c1318,#151f27);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.rank-track::after{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(0,0,0,.22) 14px 16px)}
+.rank-wins,.wins-key{background:linear-gradient(180deg,#8fdaff,#1f86d6 58%,#0e4a80)}
+.rank-losses,.losses-key{background:linear-gradient(180deg,#ff9fa8,#d6303f 58%,#761120)}
+.rank-wins,.rank-losses{box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.rank-legend i{width:14px;height:8px;clip-path:polygon(0 0,100% 0,calc(100% - 3px) 100%,0 100%)}
+.ranking-selected{border-top-color:rgba(200,170,110,.25)}
+.ranking-selected strong{color:var(--cream)}
+
+/* Legend keys: gold diamond = full season, cyan orb = selection */
+.performance-legend i.season-key{width:9px;height:9px;border-radius:1px;transform:rotate(45deg);background:linear-gradient(135deg,var(--cream),var(--gold));box-shadow:0 0 8px rgba(200,170,110,.6)}
+.performance-legend i.champion-key{background:var(--hex);box-shadow:0 0 8px rgba(10,200,185,.8)}
+
+/* Aligned paired dots */
+.plot-scale{color:#8f8160}
+.dot-row{border-radius:2px;transition:background-color .25s}
+.dot-row:hover{background:linear-gradient(90deg,rgba(200,170,110,.08),rgba(200,170,110,0))}
+.dot-track{background:none}
+.dot-track::before{content:'';position:absolute;left:0;right:0;top:11px;height:8px;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),rgba(200,170,110,.35) calc(25% - 1px) 25%),linear-gradient(180deg,#0a1015,#16212a);
+  box-shadow:inset 0 0 0 1px rgba(200,170,110,.2);clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,4px 100%,0 50%)}
+.dot-connect{top:13px;height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(200,170,110,.95),rgba(10,200,185,.95));box-shadow:0 0 10px rgba(10,200,185,.45)}
+.dot-connect.rev{background:linear-gradient(90deg,rgba(10,200,185,.95),rgba(200,170,110,.95))}
+.plot-dot{z-index:1;top:9px;width:12px;height:12px;border-radius:1px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,var(--cream),var(--gold) 60%,var(--gold-dim));border:1px solid #3a2c12;box-shadow:0 0 10px rgba(200,170,110,.7)}
+.plot-dot.champion{z-index:2;top:8px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 40% 35%,#e6fffb,var(--hex) 55%,#05665e);border:1px solid #e6fffb;box-shadow:0 0 0 3px rgba(10,200,185,.18),0 0 12px rgba(10,200,185,.85)}
+.plot-missing{color:#8f8160}
+@keyframes dotTrackIn{from{clip-path:inset(0 50% 0 50%)}to{clip-path:inset(0 0 0 0)}}
+
+/* Eight-axis radar */
+.radar-grid{fill:rgba(12,22,30,.65);stroke:rgba(200,170,110,.16);stroke-width:1}
+.radar-grid.alt{fill:rgba(22,34,44,.65)}
+.radar-grid.outer{stroke:var(--gold);stroke-width:1.5;fill:rgba(8,14,20,.8)}
+.radar-spoke{stroke:rgba(200,170,110,.2)}
+.radar-label{fill:var(--gold-text);font-weight:600;letter-spacing:.02em}
+.radar-tick{fill:#8f8160}
+.radar-season{fill:rgba(200,170,110,.14);stroke:var(--gold);stroke-width:2;filter:drop-shadow(0 0 6px rgba(200,170,110,.55))}
+.radar-champion{fill:rgba(10,200,185,.18);stroke:var(--hex);stroke-width:2;filter:drop-shadow(0 0 8px rgba(10,200,185,.7))}
+.radar-node.season{fill:var(--cream);stroke:var(--gold-dim);stroke-width:1.5}
+.radar-node.champion{fill:var(--hex);stroke:#e6fffb;stroke-width:1.2;filter:drop-shadow(0 0 4px rgba(10,200,185,.9))}
+#radar-chart .radar-node{transform-box:view-box;transform-origin:220px 195px}
+.is-entering .radar-node{animation:radarGrow .8s cubic-bezier(.34,1.3,.64,1) both;animation-delay:.55s}
+
+/* Radar, cleaner: faint dashed rings, thin gold rim, season as a dashed reference, selection as the filled shape */
+.radar-base{fill:url(#radar-bg);stroke:none}
+.radar-grid,.radar-grid.alt{fill:none;stroke:rgba(200,170,110,.18);stroke-width:1;stroke-dasharray:2 4}
+.radar-grid.outer{fill:none;stroke:rgba(200,170,110,.75);stroke-width:1.2;stroke-dasharray:none}
+.radar-spoke{stroke:rgba(200,170,110,.13)}
+.radar-label{fill:#a09b8c;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.radar-season{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-dasharray:5 4;stroke-linejoin:round;filter:none}
+.radar-season.is-main{fill:url(#radar-fill-gold);stroke-width:2;stroke-dasharray:none;filter:drop-shadow(0 0 6px rgba(200,170,110,.45))}
+.radar-champion{fill:url(#radar-fill-hex);stroke:var(--hex);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(10,200,185,.5))}
+.radar-node.champion{fill:#0b1a20;stroke:var(--hex);stroke-width:2;filter:drop-shadow(0 0 4px rgba(10,200,185,.8))}
+.radar-node.season{fill:#14110a;stroke:var(--gold);stroke-width:2;filter:drop-shadow(0 0 4px rgba(200,170,110,.7))}
+#radar-chart .radar-base{transform-box:view-box;transform-origin:220px 195px}
+.is-entering .radar-base{animation:radarGrow .6s cubic-bezier(.2,.8,.2,1) both}
+.radar-season.is-main{fill:rgba(200,170,110,.24)}
+.radar-season,.radar-champion{fill-opacity:1}

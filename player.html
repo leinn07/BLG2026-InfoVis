@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101215">
+  <title>Player Analytics — BLG 2026</title><script>try{if((window.__ss||sessionStorage).getItem('blg-transition')){var r=document.documentElement;r.classList.add('motion-arriving');setTimeout(function(){r.classList.remove('motion-arriving')},2500)}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="player.css?v=2"><link rel="stylesheet" href="player-detail.css?v=2">
+</head>
+<body class="analytics-page">
+  <header class="topbar is-scrolled"><a class="brand" href="index.html" aria-label="Back to overview"><img class="brand-logo" src="assets/brand/blg-logo@2x.png" alt="BLG" width="80" height="36"><span class="brand-sep"></span><span class="brand-meta">2026 / THE ROAD TO VICTORY</span></a><nav class="topnav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="timeline.html">Timeline</a><a href="match.html">Match</a><a href="player.html" aria-current="page">Players</a></nav><button type="button" class="music-toggle" id="music-toggle" aria-label="Play music" aria-pressed="false"><span class="disc" aria-hidden="true"></span></button></header>
+  <main class="analytics-main"><div class="analytics-background" aria-hidden="true"></div><div class="analytics-content">
+    <a class="back-link" href="index.html#roster">← &nbsp; SEASON OVERVIEW</a>
+    <div class="analytics-heading"><div><h1 id="player-name">BIN</h1><div id="player-role" class="player-role"></div></div><div class="analytics-filters"><label>PLAYER<select id="player-select" aria-label="Select player"></select></label><label>TOURNAMENT<select id="scope-select" aria-label="Select tournament"></select></label></div></div>
+    <div class="analytics-panels"><section class="ranking-panel"><div class="kicker">CHAMPION POOL</div><h2>Champion results<span>.</span></h2><div class="rank-legend"><span><i class="wins-key"></i> WINS</span><span><i class="losses-key"></i> LOSSES</span></div><button id="all-champions" class="all-champions" type="button" aria-pressed="true">All champions</button><div class="rank-columns"><span>CHAMPION</span><span>PICKS</span><span>WIN RATE</span></div><div id="ranking" class="ranking" aria-label="Champion results ranked by picks"></div><div id="ranking-empty" class="empty-message" hidden>No games in this tournament.</div><div id="ranking-selected" class="ranking-selected" aria-live="polite"></div></section>
+    <section class="performance-panel"><div class="kicker">PERFORMANCE COMPARISON</div><h2 id="comparison-title">Full season</h2><div class="chart-controls" role="group" aria-label="Chart type"><button type="button" id="dot-view" aria-pressed="true">Dot plot</button><button type="button" id="radar-view" aria-pressed="false">Radar chart</button></div><div class="performance-legend"><span><i class="season-key"></i>Full season · <span id="season-sample"></span></span><span id="comparison-legend"><i class="champion-key"></i><span id="champion-legend"></span> · <span id="champion-sample"></span></span></div><div id="dot-container"><div class="plot-scale"><span style="--i:0">0</span><span style="--i:1">25</span><span style="--i:2">50</span><span style="--i:3">75</span><span style="--i:4">100</span></div><div id="dot-chart"></div></div><div id="radar-container" hidden><svg id="radar-chart" viewBox="0 0 440 390" role="img"></svg><div id="radar-empty" class="empty-message" hidden>Some percentiles are unavailable; use the dot plot to see available values.</div></div></section></div>
+  </div></main><footer class="page-footer"><span>THE ROAD TO VICTORY / BLG 2026</span><span>DATA: ORACLE'S ELIXIR · 2026 MATCH RECORDS</span><a href="index.html#roster">PLAYERS ↑</a></footer>
+  <script src="motion.js"></script>
+  <script src="music.js"></script>
+  <script src="trail.js"></script>
+  <script src="logos.js"></script>
+  <script src="data.js"></script><script src="player-data.js"></script><script src="player.js?v=3"></script>
+</body>
+</html>

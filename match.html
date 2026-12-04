@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101215">
+  <title>Match Breakdown — BLG 2026</title>
+  <script>try{if((window.__ss||sessionStorage).getItem('blg-transition')){var r=document.documentElement;r.classList.add('motion-arriving');setTimeout(function(){r.classList.remove('motion-arriving')},2500)}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="match.css">
+</head>
+<body class="breakdown-page">
+  <header class="topbar is-scrolled">
+    <a class="brand" href="index.html" aria-label="Back to overview"><img class="brand-logo" src="assets/brand/blg-logo@2x.png" alt="BLG" width="80" height="36"><span class="brand-sep"></span><span class="brand-meta">2026 / THE ROAD TO VICTORY</span></a>
+    <nav class="topnav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="timeline.html">Timeline</a><a href="match.html" aria-current="page">Match</a><a href="index.html#roster">Players</a></nav>
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="Play music" aria-pressed="false"><span class="disc" aria-hidden="true"></span></button>
+  </header>
+  <main class="breakdown-main"><div class="breakdown-background" aria-hidden="true"></div><div class="breakdown-content">
+    <a href="timeline.html" class="back-link">← &nbsp; MATCH CALENDAR</a>
+    <div id="breakdown" hidden>
+      
+      <div class="match-title"><div class="team-side home"><h1>BLG</h1><img class="team-logo" id="home-logo" alt="" hidden></div><div class="series-score" id="series-score"></div><div class="team-side away"><img class="team-logo" id="away-logo" alt="" hidden><div class="opponent-name" id="opponent-name"></div></div></div>
+      <div id="game-tabs" class="game-tabs" role="group" aria-label="Select game"></div>
+      <div class="breakdown-heading"><div><div class="kicker" id="game-context"></div><h2>Team Stats<span>.</span></h2></div><div id="game-outcome" class="game-outcome"></div></div>
+      <div class="comparison-labels" aria-hidden="true"><span></span><span class="side-badge blue"><img id="compare-home-logo" alt=""></span><span class="vs-mark">VS</span><span class="side-badge red"><img id="compare-away-logo" alt=""></span><span></span></div><span id="compare-opponent" class="visually-hidden"></span>
+      <div id="comparison" class="comparison"></div>
+      <div class="lineup-heading"><div><div class="kicker">PLAYER MATCHUPS</div><h2>Scoreboard<span>.</span></h2></div><div class="lineup-teams">BLG &nbsp; / &nbsp; <span id="lineup-opponent"></span></div></div>
+      <div id="lane-list" class="lane-list"></div>
+      <div id="player-detail" class="player-detail" aria-live="polite"></div>
+      <p id="partial-note" class="partial-note" hidden>Some game data is incomplete. Missing values are shown as N/A.</p>
+    </div>
+    <p id="no-match" class="no-match" hidden>Select a match in the calendar to view its details.</p>
+  </div></main>
+  <footer class="page-footer"><span>THE ROAD TO VICTORY / BLG 2026</span><span>DATA: ORACLE'S ELIXIR · LOGOS &amp; ICONS: RIOT GAMES</span><a href="timeline.html">MATCH CALENDAR ↑</a></footer>
+  <script src="motion.js"></script>
+  <script src="music.js"></script>
+  <script src="trail.js"></script>
+  <script src="logos.js"></script>
+  <script src="series-data.js"></script><script src="games-data.js"></script><script src="match.js"></script>
+</body>
+</html>

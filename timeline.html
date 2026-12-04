@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101215">
+  <title>Tournament Timeline — BLG 2026</title>
+  <script>try{if((window.__ss||sessionStorage).getItem('blg-transition')){var r=document.documentElement;r.classList.add('motion-arriving');setTimeout(function(){r.classList.remove('motion-arriving')},2500)}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="timeline.css?v=4">
+</head>
+<body class="timeline-page">
+  <header class="topbar is-scrolled">
+    <a class="brand" href="index.html" aria-label="Back to overview"><img class="brand-logo" src="assets/brand/blg-logo@2x.png" alt="BLG" width="80" height="36"><span class="brand-sep"></span><span class="brand-meta">2026 / THE ROAD TO VICTORY</span></a>
+    <nav class="topnav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="timeline.html" aria-current="page">Timeline</a><a href="index.html#roster">Players</a></nav>
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="Play music" aria-pressed="false"><span class="disc" aria-hidden="true"></span></button>
+  </header>
+  <main class="timeline-main">
+    <div class="timeline-background" aria-hidden="true"></div>
+    <div class="timeline-content">
+      <a class="back-link" href="index.html#events">← &nbsp; SEASON OVERVIEW</a>
+      <div class="timeline-heading"><div><h1 id="event-title">Worlds</h1></div></div>
+      <div class="calendar-layout">
+        <section class="calendar-section" aria-labelledby="month-title">
+          <div class="calendar-heading"><div><div class="kicker">MATCH CALENDAR</div><h2 id="month-title"></h2></div><div class="month-controls"><button id="previous-month" type="button" aria-label="Previous month">‹</button><button id="next-month" type="button" aria-label="Next month">›</button></div></div>
+          <div class="calendar-weekdays" aria-hidden="true"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+          <div id="calendar-grid" class="calendar-grid" aria-label="Match dates"></div>
+          <div class="calendar-footer"><div class="calendar-legend"><span><i class="win-dot"></i> WIN</span><span><i class="loss-dot"></i> LOSS</span><span>Double-click to open</span></div></div>
+        </section>
+        <div class="side-stack"><label class="tournament-picker"><span>TOURNAMENT</span><select id="event-select" aria-label="Select tournament"></select></label><aside class="match-panel" aria-live="polite"><div id="match-detail"></div></aside></div>
+      </div>
+    </div>
+  </main>
+  <footer class="page-footer"><span>THE ROAD TO VICTORY / BLG 2026</span><span>DATA: ORACLE'S ELIXIR · LOGOS: LOL ESPORTS / RIOT GAMES</span><a href="index.html">SEASON OVERVIEW ↑</a></footer>
+  <script src="motion.js"></script>
+  <script src="music.js"></script>
+  <script src="trail.js"></script>
+  <script src="logos.js"></script>
+  <script src="data.js"></script>
+  <script src="series-data.js"></script>
+  <script src="timeline.js?v=5"></script>
+</body>
+</html>

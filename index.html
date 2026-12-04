@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The Road to Victory — explore Bilibili Gaming's 2026 competitive season through real match data.">
+  <meta name="theme-color" content="#101215">
+  <title>The Road to Victory — BLG 2026</title>
+  <script>try{if((window.__ss||sessionStorage).getItem('blg-transition')){var r=document.documentElement;r.classList.add('motion-arriving');setTimeout(function(){r.classList.remove('motion-arriving')},2500)}}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#intro" aria-label="Back to top"><img class="brand-logo" src="assets/brand/blg-logo@2x.png" alt="BLG" width="80" height="36"><span class="brand-sep"></span><span class="brand-meta">2026 / THE ROAD TO VICTORY</span></a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#season">Season</a>
+      <a href="#events">Tournaments</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="#roster">Players</a>
+    </nav>
+    <button type="button" class="music-toggle" id="music-toggle" aria-label="Play music" aria-pressed="false"><span class="disc" aria-hidden="true"></span></button>
+  </header>
+
+  <main>
+    <section class="scene hero-scene" id="intro" aria-label="Introduction">
+      <div class="photo-layer photo-hero" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content" data-reveal>
+        <div class="eyebrow"><span class="eyebrow-rule"></span> BILIBILI GAMING <span class="tiny-dot">•</span> 2026 SEASON</div>
+        <h1>THE ROAD<br><em>TO VICTORY.</em></h1>
+        <div class="hero-meta"><span>6 TOURNAMENT STAGES</span><span>191 GAMES</span><span>ONE JOURNEY</span></div>
+      </div>
+      <a class="scroll-indicator" href="#season"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span class="down-arrow">↓</span></a>
+    </section>
+
+    <section class="scene story-scene" id="season" aria-labelledby="season-heading">
+      <div class="photo-layer photo-story" aria-hidden="true"></div>
+      <div class="scene-scrim" aria-hidden="true"></div>
+      <div class="overview-layout">
+        <div class="overview-header" data-reveal>
+          <div>
+          
+          <h2 id="season-heading">Season <em>Overview.</em></h2>
+          </div>
+          <div class="key-numbers">
+            <div><strong>191</strong><span>Games played</span></div>
+            <div><strong>136</strong><span>Games won</span></div>
+            <div><strong>71.2%</strong><span>Season win rate</span></div>
+          </div>
+        </div>
+        <div class="overview-charts">
+        <div class="viz-panel trend-panel" data-reveal>
+          <div class="chart-head"><div><h3>Performance across the year</h3><div class="chart-subtitle">Single-game win rate by tournament stage</div></div><span class="chart-legend"><i aria-hidden="true"></i>Game win rate (%)</span></div>
+          <div class="line-chart-wrap"><svg id="trend-chart" role="img" aria-label="Line chart showing BLG's game win rate across seven tournaments in 2026"></svg></div>
+        </div>
+        <div class="viz-panel treemap-panel" id="events" data-reveal>
+          <div class="chart-head"><h3>Tournament breakdown</h3></div>
+          <div id="treemap" role="group" aria-label="Tournament treemap with seven clickable events"></div>
+          <div class="treemap-legend"><span>Lower win rate</span><span class="tone-gradient" aria-hidden="true"></span><span>Higher win rate</span></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene roster-scene" id="roster" aria-labelledby="roster-heading">
+      <div class="photo-layer photo-roster" aria-hidden="true"></div>
+      <div class="scene-scrim roster-scrim" aria-hidden="true"></div>
+      <div class="roster-inner">
+        <div class="roster-intro" data-reveal>
+          
+          <h2 id="roster-heading">BLG <em>ROSTER.</em></h2>
+        </div>
+        <div class="roster-grid" id="roster-grid" data-reveal>
+          <button type="button" class="player-card" data-player="Bin"><span class="portrait has-photo"><img class="portrait-photo" src="assets/players/bin.jpg" alt="Bin" style="object-position:50% 14%" decoding="async"></span><span class="player-meta"><small>TOP / 01</small><strong>BIN</strong><span>Explore player ↗</span></span></button>
+          <button type="button" class="player-card" data-player="Xun"><span class="portrait has-photo"><img class="portrait-photo" src="assets/players/xun.jpg" alt="Xun" style="object-position:50% 16%" decoding="async"></span><span class="player-meta"><small>JUNGLE / 02</small><strong>XUN</strong><span>Explore player ↗</span></span></button>
+          <button type="button" class="player-card" data-player="Knight"><span class="portrait has-photo"><img class="portrait-photo" src="assets/players/knight.jpg" alt="Knight" style="object-position:50% 20%" decoding="async"></span><span class="player-meta"><small>MID / 03</small><strong>KNIGHT</strong><span>Explore player ↗</span></span></button>
+          <button type="button" class="player-card" data-player="Viper"><span class="portrait has-photo"><img class="portrait-photo" src="assets/players/viper.jpg" alt="Viper" style="object-position:50% 24%" decoding="async"></span><span class="player-meta"><small>BOT / 04</small><strong>VIPER</strong><span>Explore player ↗</span></span></button>
+          <button type="button" class="player-card" data-player="ON"><span class="portrait has-photo"><img class="portrait-photo" src="assets/players/on.jpg" alt="ON" style="object-position:50% 14%" decoding="async"></span><span class="player-meta"><small>SUPPORT / 05</small><strong>ON</strong><span>Explore player ↗</span></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer"><span>THE ROAD TO VICTORY / BLG 2026</span><span>DATA: ORACLE'S ELIXIR · LOGOS: LOL ESPORTS / RIOT GAMES</span><a href="#intro">BACK TO TOP ↑</a></footer>
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+  <script src="motion.js"></script>
+  <script src="music.js"></script>
+  <script src="trail.js"></script>
+  <script src="logos.js"></script>
+  <script src="data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" defer></script>
+  <script src="app.js?v=6" defer></script>
+</body>
+</html>
